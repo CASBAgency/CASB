@@ -3471,3 +3471,9 @@ body.js-loaded .fade-in.visible {
     border-radius: 6px;
   }
 }
+
+/* Preserve the full artwork for tall posters without changing historical cards. */
+.ma-poster img.poster-contain,
+.poster-card img.poster-contain {
+  object-fit: contain;
+}
