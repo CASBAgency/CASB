@@ -1074,6 +1074,10 @@ h2.section-title.light {
   margin-bottom: 24px;
 }
 
+.ach-featured-row > a.ach-card {
+  text-decoration: none;
+}
+
 .achievements-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
