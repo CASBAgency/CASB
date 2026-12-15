@@ -59,3 +59,7 @@
 
 .achievement-year-section { display: none; }
 .achievement-year-section.active { display: block; }
+
+/* Keep complete new Star Master artwork inside the existing card frame. */
+.star-master-poster .achievement-image { position: relative; }
+.star-master-poster .achievement-image img { position: absolute; inset: 0; max-height: none; }
