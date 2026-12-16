@@ -15,8 +15,11 @@ if (requestedYear) {
 }
 document.querySelectorAll('.portrait-scroll').forEach((scroll) => {
   const cards = Array.from(scroll.querySelectorAll('.achievement-card'));
+  const sortByDate = scroll.dataset.sort === 'star-date';
   cards
-    .sort((a, b) => getStarLevel(b) - getStarLevel(a) || getCardTitle(a).localeCompare(getCardTitle(b)))
+    .sort((a, b) => getStarLevel(b) - getStarLevel(a)
+      || (sortByDate ? getCardDate(b) - getCardDate(a) : 0)
+      || getCardTitle(a).localeCompare(getCardTitle(b)))
     .forEach((card) => scroll.appendChild(card));
 
   if (cards.length < 2 || scroll.closest('.portrait-carousel')) return;
@@ -82,6 +85,17 @@ function getStarLevel(card) {
 }
 function getCardTitle(card) {
   return card.querySelector('h2')?.textContent?.trim() || '';
+}
+// Only an explicit trailing YYMMDD code participates in date sorting.
+function getCardDate(card) {
+  const match = getCardTitle(card).match(/\b(\d{2})(\d{2})(\d{2})$/);
+  if (!match) return 0;
+  const year = 2000 + Number(match[1]);
+  const month = Number(match[2]) - 1;
+  const day = Number(match[3]);
+  const date = new Date(Date.UTC(year, month, day));
+  return date.getUTCFullYear() === year && date.getUTCMonth() === month && date.getUTCDate() === day
+    ? date.getTime() : 0;
 }
 document.querySelectorAll('[data-carousel]').forEach((carousel) => {
   const slides = Array.from(carousel.querySelectorAll('img'));
